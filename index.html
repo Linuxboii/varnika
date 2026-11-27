@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varnika</title>
+<meta name="description" content="Palette studio: harmonious OKLCH palettes, contrast checks, colour-vision simulation and export.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">Varnika</h1>
+  <div class="modes" role="radiogroup" aria-label="Harmony">
+    <button role="radio" data-mode="analogous">Analogous</button>
+    <button role="radio" data-mode="complementary">Complementary</button>
+    <button role="radio" data-mode="triadic">Triadic</button>
+    <button role="radio" data-mode="tetradic">Tetradic</button>
+    <button role="radio" data-mode="monochrome">Monochrome</button>
+  </div>
+  <div class="bar-actions">
+    <button id="shuffle" class="btn-primary">Shuffle <kbd>Space</kbd></button>
+    <button id="share" class="btn">Copy link</button>
+    <button id="theme" class="btn" aria-label="Toggle light or dark interface">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section id="palette" class="palette" aria-label="Palette"></section>
+
+  <div class="panels">
+    <section class="panel panel-contrast" aria-labelledby="h-contrast">
+      <h2 id="h-contrast">Contrast</h2>
+      <p class="hint">Rows are backgrounds, columns are text. Each cell shows the WCAG 2.x ratio, the level it passes, and an APCA-style lightness contrast (Lc).</p>
+      <div class="matrix-wrap" tabindex="0" aria-label="Contrast matrix, scrollable"><table id="matrix" class="matrix"></table></div>
+      <p class="legend"><b>AAA</b> 7:1 &nbsp; <b>AA</b> 4.5:1 &nbsp; <b>AA18</b> 3:1, large text only &nbsp; <b>Lc 60+</b> body text, <b>Lc 45+</b> headings</p>
+    </section>
+
+    <section class="panel panel-vision" aria-labelledby="h-vision">
+      <h2 id="h-vision">Colour vision</h2>
+      <p class="hint">Simulated with the Machado 2009 model at full severity.</p>
+      <div id="vision" class="vision"></div>
+    </section>
+
+    <section class="panel panel-export" aria-labelledby="h-export">
+      <h2 id="h-export">Export</h2>
+      <div class="tabs" role="tablist" aria-label="Export format">
+        <button role="tab" data-fmt="css" id="tab-css" aria-controls="export-out">CSS variables</button>
+        <button role="tab" data-fmt="tailwind" id="tab-tailwind" aria-controls="export-out">Tailwind</button>
+        <button role="tab" data-fmt="json" id="tab-json" aria-controls="export-out">JSON</button>
+      </div>
+      <pre id="export-out" class="export-out" role="tabpanel" tabindex="0"></pre>
+      <div class="export-actions">
+        <button id="copy-export" class="btn">Copy</button>
+        <button id="download-export" class="btn">Download</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Space shuffles unlocked swatches. The link in your address bar always holds the current palette.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="color.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
